@@ -1,8 +1,8 @@
 /**
  * Interruptor único del stack FOLL (local vs deploy).
- * USE_LOCAL_STACK = false → KrakenD Cloud Run + backend Azure (prod).
+ * USE_LOCAL_STACK = false → Kong en Cloud Run + SignalR en Azure.
  */
-export const USE_LOCAL_STACK = true;
+export const USE_LOCAL_STACK = false;
 
 const LOCAL = {
   API_BASE_URL: 'http://localhost:5237', // Directo al backend .NET
@@ -10,8 +10,7 @@ const LOCAL = {
 } as const;
 
 const DEPLOY = {
-  API_BASE_URL:
-    'https://krakend-api-gateway-o4chdtzxla-rj.a.run.app/api/monolito',
+  API_BASE_URL: 'https://foll-kong-nznacxnfgq-uc.a.run.app',
   HUB_BASE_URL: 'https://foll-backend-upc.azurewebsites.net',
 } as const;
 
