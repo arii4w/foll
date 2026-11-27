@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Input } from '../../../shared/components/inputs/Input';
 import { Button } from '../../../shared/components/buttons/Button';
 import { useAuth } from '../hooks/useAuth';
+import { ServiceInfoLink } from '../components/ServiceInfoLink';
 import type { RegisterData } from '../models/user.model';
 import { isValidEmail, isValidName, isValidPhone, isValidPassword } from '../../../shared/utils/validators';
 // IMPORTAMOS TU LOGO REAL
@@ -103,8 +104,8 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#e8f5e9] via-[#f1f8e9] to-[#e0f2f1] flex items-center justify-center p-4 font-sans">
-      <div className="bg-[#FCF9F0] rounded-xl shadow-2xl flex w-full max-w-[900px] overflow-hidden min-h-[500px]">
+    <div className="min-h-screen bg-gradient-to-br from-[#e8f5e9] via-[#f1f8e9] to-[#e0f2f1] grid grid-rows-[1fr_auto_1fr] justify-items-center p-4 font-sans">
+      <div className="row-start-2 bg-[#FCF9F0] rounded-xl shadow-2xl flex w-full max-w-[900px] overflow-hidden min-h-[500px]">
         
         {/* ================= PANEL IZQUIERDO ================= */}
         <div className="w-1/2 bg-[#16333F] relative flex flex-col justify-center items-center text-white p-10 text-center overflow-hidden">
@@ -231,6 +232,7 @@ export default function Register() {
           </div>
         </div>
       </div>
+      <ServiceInfoLink />
     </div>
   );
 }

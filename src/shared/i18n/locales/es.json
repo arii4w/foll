@@ -85,6 +85,7 @@
     "switchTo": "Cambiar a {{language}}"
   },
   "auth": {
+    "serviceInfo": "Puedes conocer más de este servicio visitando <siteLink>nuestra página</siteLink>.",
     "loginTab": "Iniciar Sesión",
     "registerTab": "Crear Cuenta",
     "welcomeBack": "Bienvenido de nuevo",
