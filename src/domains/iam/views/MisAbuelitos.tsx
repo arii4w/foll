@@ -1369,10 +1369,10 @@ export default function MisAbuelitos() {
                             }
                           }
 
-                          if (editForm.edad !== undefined && String(editForm.edad).trim() !== "") {
-                            if (!isValidAge(editForm.edad, 50, 125)) {
-                              errors.edad = t("validation.invalidAge");
-                            }
+                          if (!editForm.edad?.trim()) {
+                            errors.edad = t("validation.ageRequired");
+                          } else if (!isValidAge(editForm.edad, 50, 125)) {
+                            errors.edad = t("validation.invalidAge");
                           }
 
                           if (Object.keys(errors).length > 0) {

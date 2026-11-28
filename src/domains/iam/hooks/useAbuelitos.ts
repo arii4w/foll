@@ -105,12 +105,12 @@ const getBloodTypeNumber = (typeString: string): number => {
 };
 
 const calcularEdad = (fechaNacimiento: string): string => {
-  if (!fechaNacimiento) return '--';
   const hoy = new Date();
   const cumple = new Date(fechaNacimiento);
-  let edad = hoy.getFullYear() - cumple.getFullYear();
-  const m = hoy.getMonth() - cumple.getMonth();
-  if (m < 0 || (m === 0 && hoy.getDate() < cumple.getDate())) {
+  if (Number.isNaN(cumple.getTime())) return '--';
+  let edad = hoy.getFullYear() - cumple.getUTCFullYear();
+  const m = hoy.getMonth() - cumple.getUTCMonth();
+  if (m < 0 || (m === 0 && hoy.getDate() < cumple.getUTCDate())) {
     edad--;
   }
   return edad.toString();
