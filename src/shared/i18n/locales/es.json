@@ -85,6 +85,8 @@
     "switchTo": "Cambiar a {{language}}"
   },
   "auth": {
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
     "serviceInfo": "Puedes conocer más de este servicio visitando <siteLink>nuestra página</siteLink>.",
     "loginTab": "Iniciar Sesión",
     "registerTab": "Crear Cuenta",

@@ -204,6 +204,7 @@ export default function Register() {
                   label={t('auth.password')}
                   name="password"
                   type="password"
+                  allowPasswordVisibility
                   value={formData.password}
                   onChange={handleChange}
                   placeholder={t('auth.passwordPlaceholder')}
@@ -215,6 +216,7 @@ export default function Register() {
                   label={t('auth.confirmPassword')}
                   name="confirmPassword"
                   type="password"
+                  allowPasswordVisibility
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder={t('auth.passwordPlaceholder')}

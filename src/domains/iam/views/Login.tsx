@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { PasswordVisibilityButton } from '../../../shared/components/inputs/PasswordVisibilityButton';
 import { useAuth } from '../hooks/useAuth';
 import { ServiceInfoLink } from '../components/ServiceInfoLink';
 import type { LoginCredentials } from '../models/user.model';
@@ -9,6 +10,7 @@ import { isValidEmail, isValidPassword } from '../../../shared/utils/validators'
 import logo from '../../../assets/logo.svg';
 
 export default function Login() {
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -145,15 +147,19 @@ export default function Login() {
                     <svg className="h-5 w-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
                   </div>
                   <input
-                    type="password"
+                    type={passwordVisible ? 'text' : 'password'}
                     name="password"
                     value={credentials.password}
                     onChange={handleChange}
                     placeholder={t('auth.passwordPlaceholder')}
                     disabled={isLoading}
-                    className={`w-full pl-10 pr-4 py-2.5 bg-[#F9F7F1] border ${
+                    className={`w-full pl-10 pr-10 py-2.5 bg-[#F9F7F1] border ${
                       validationErrors.password ? 'border-red-400 focus:border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-[#16333F] focus:ring-[#16333F]'
                     } rounded-lg text-sm text-gray-700 outline-none focus:ring-1 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] transition-all disabled:opacity-50`}
+                  />
+                  <PasswordVisibilityButton
+                    visible={passwordVisible}
+                    onToggle={() => setPasswordVisible(visible => !visible)}
                   />
                 </div>
                 {validationErrors.password && (

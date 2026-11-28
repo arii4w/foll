@@ -85,6 +85,8 @@
     "switchTo": "Switch to {{language}}"
   },
   "auth": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "serviceInfo": "You can learn more about this service by visiting <siteLink>our website</siteLink>.",
     "loginTab": "Sign In",
     "registerTab": "Create Account",
