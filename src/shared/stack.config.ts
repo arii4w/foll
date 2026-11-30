@@ -11,7 +11,7 @@ const LOCAL = {
 
 const DEPLOY = {
   API_BASE_URL: 'https://foll-kong-nznacxnfgq-uc.a.run.app',
-  HUB_BASE_URL: 'https://foll-backend-upc.azurewebsites.net',
+  HUB_BASE_URL: 'https://foll-notifications-534575919819.us-central1.run.app',
 } as const;
 
 export const STACK_ENDPOINTS = USE_LOCAL_STACK ? LOCAL : DEPLOY;
